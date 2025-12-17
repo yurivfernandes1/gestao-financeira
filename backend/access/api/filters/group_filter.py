@@ -4,9 +4,9 @@ from django.contrib.auth.models import Group
 
 class GroupFilter(django_filters.FilterSet):
     """Filtro para o modelo Group."""
-    
-    name = django_filters.CharFilter(lookup_expr='icontains')
-    
+
+    name = django_filters.CharFilter(lookup_expr="icontains")
+
     class Meta:
         model = Group
-        fields = ['name']
+        fields = ["name"]
