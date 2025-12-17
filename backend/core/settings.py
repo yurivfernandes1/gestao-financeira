@@ -11,8 +11,10 @@ https://docs.djangoproject.com/en/4.2/ref/settings/
 """
 
 from pathlib import Path
+import os
 
 from decouple import Csv, config
+import dj_database_url
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -47,8 +49,9 @@ INSTALLED_APPS = [
     # Third party apps
     "rest_framework",
     "corsheaders",
+    "django_filters",
     # Local apps
-    # Add your apps here
+    "access",
 ]
 
 MIDDLEWARE = [
@@ -88,10 +91,29 @@ WSGI_APPLICATION = "core.wsgi.application"
 
 DATABASES = {
     "default": {
-        "ENGINE": "django.db.backends.sqlite3",
-        "NAME": BASE_DIR / "db.sqlite3",
+        "ENGINE": "django.db.backends.postgresql",
+        "NAME": config("DB_NAME", default="postgres"),
+        "USER": config("DB_USER", default="postgres"),
+        "PASSWORD": config("DB_PASSWORD", default=""),
+        "HOST": config("DB_HOST", default="localhost"),
+        "PORT": config("DB_PORT", default="5432"),
+        "OPTIONS": {
+            "options": "-c statement_timeout=10000",
+            "target_session_attrs": "read-write",
+        },
     }
 }
+
+DATABASE_URL = config("DATABASE_URL", default=None)
+if DATABASE_URL:
+    parsed = dj_database_url.parse(
+        DATABASE_URL, conn_max_age=0, ssl_require=True
+    )
+    opts = parsed.get("OPTIONS", {}) or {}
+    opts.setdefault("sslmode", "require")
+    opts.setdefault("connect_timeout", 10)
+    parsed["OPTIONS"] = opts
+    DATABASES["default"].update(parsed)
 
 
 # Password validation
@@ -138,6 +160,9 @@ MEDIA_ROOT = BASE_DIR / "media"
 # https://docs.djangoproject.com/en/4.2/ref/settings/#default-auto-field
 
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
+
+# Custom User Model
+AUTH_USER_MODEL = "access.User"
 
 # REST Framework
 REST_FRAMEWORK = {

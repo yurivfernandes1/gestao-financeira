@@ -37,6 +37,7 @@ urlpatterns = [
     path("admin/", admin.site.urls),
     path("api/", api_status, name="api-status"),
     path("api/auth/", include("rest_framework.urls")),
+    path("api/access/", include("access.api.urls")),
 ]
 
 if settings.DEBUG:
