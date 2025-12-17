@@ -43,18 +43,22 @@
   font-size: clamp(2rem, 5vw, 3.5rem);
   line-height: 1.1;
   margin-bottom: var(--spacing-sm);
+  color: #ffffff;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
 }
 
 .hero-highlight {
   color: var(--color-orange);
   display: block;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
 }
 
 .hero-description {
   font-size: var(--font-size-lg);
-  color: var(--color-gray-light);
+  color: #e0e0e0;
   line-height: 1.6;
   margin-bottom: var(--spacing-sm);
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.7);
 }
 
 .hero-cta {
@@ -74,8 +78,9 @@
 }
 
 .hero-cta-note {
-  color: var(--color-gray-light);
+  color: #d0d0d0;
   font-size: var(--font-size-sm);
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.7);
 }
 
 .hero-stats {
@@ -100,7 +105,8 @@
 
 .stat-label {
   font-size: var(--font-size-sm);
-  color: var(--color-gray-light);
+  color: #d0d0d0;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.7);
 }
 
 .hero-image {
@@ -154,8 +160,9 @@
 }
 
 .metric-label {
-  color: var(--color-gray-light);
+  color: #d0d0d0;
   font-size: var(--font-size-base);
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
 }
 
 .metric-value {

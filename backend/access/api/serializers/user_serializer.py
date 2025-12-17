@@ -3,6 +3,30 @@ from django.contrib.auth.models import Group
 from rest_framework import serializers
 
 
+class UserSerializer(serializers.ModelSerializer):
+    """Serializer para listar usuários."""
+
+    groups = serializers.SerializerMethodField()
+
+    class Meta:
+        model = User
+        fields = [
+            "id",
+            "user_name",
+            "last_login",
+            "first_access",
+            "created_at",
+            "updated_at",
+            "is_active",
+            "is_staff",
+            "groups",
+        ]
+
+    def get_groups(self, obj):
+        """Retorna a lista de grupos do usuário."""
+        return list(obj.groups.values_list("name", flat=True))
+
+
 class CreateUserSerializer(serializers.ModelSerializer):
     """Serializer para criar um novo usuário."""
 

@@ -1,7 +1,11 @@
+import secrets
+import string
+
 from access.api.serializers.user_serializer import (
     CreateUserSerializer,
     DeleteUserSerializer,
     EditUserSerializer,
+    UserSerializer,
 )
 from access.models import User
 from django.contrib.auth.models import Group
@@ -86,3 +90,59 @@ class DeleteUserView(APIView):
                 status=status.HTTP_200_OK,
             )
         return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
+
+
+class ListUsersView(APIView):
+    """View para listar todos os usuários (somente Admin)."""
+
+    permission_classes = [IsAuthenticated]
+
+    def get(self, request):
+        # Verificar se o usuário é admin
+        if not request.user.groups.filter(name="Admin").exists():
+            return Response(
+                {"error": "Você não tem permissão para acessar esta página"},
+                status=status.HTTP_403_FORBIDDEN,
+            )
+
+        users = User.objects.all().order_by("-created_at")
+        serializer = UserSerializer(users, many=True)
+        return Response(serializer.data, status=status.HTTP_200_OK)
+
+
+class GeneratePasswordView(APIView):
+    """View para gerar uma nova senha para um usuário (somente Admin)."""
+
+    permission_classes = [IsAuthenticated]
+
+    def post(self, request, user_id):
+        # Verificar se o usuário é admin
+        if not request.user.groups.filter(name="Admin").exists():
+            return Response(
+                {"error": "Você não tem permissão para realizar esta ação"},
+                status=status.HTTP_403_FORBIDDEN,
+            )
+
+        try:
+            user = User.objects.get(id=user_id)
+        except User.DoesNotExist:
+            return Response(
+                {"error": "Usuário não encontrado"},
+                status=status.HTTP_404_NOT_FOUND,
+            )
+
+        # Gerar senha aleatória
+        alphabet = string.ascii_letters + string.digits + "!@#$%"
+        new_password = "".join(secrets.choice(alphabet) for i in range(12))
+
+        user.set_password(new_password)
+        user.first_access = True
+        user.save()
+
+        return Response(
+            {
+                "message": "Senha gerada com sucesso",
+                "new_password": new_password,
+            },
+            status=status.HTTP_200_OK,
+        )

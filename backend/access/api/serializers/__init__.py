@@ -12,12 +12,14 @@ from .user_serializer import (
     CreateUserSerializer,
     DeleteUserSerializer,
     EditUserSerializer,
+    UserSerializer,
 )
 
 __all__ = [
     "CreateUserSerializer",
     "EditUserSerializer",
     "DeleteUserSerializer",
+    "UserSerializer",
     "CreateProfileSerializer",
     "EditProfileSerializer",
     "DeleteProfileSerializer",
